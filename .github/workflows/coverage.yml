@@ -1,13 +1,6 @@
 name: coverage
 
-on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
-
-  workflow_dispatch:
-
+on: workflow_dispatch
 jobs:
   coverage:
     runs-on: ubuntu-latest
