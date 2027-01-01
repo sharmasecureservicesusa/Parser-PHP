@@ -122,7 +122,7 @@ trait Camouflage
     {
         if ($this->data->isBrowser('Chrome')) {
             if (preg_match('/(?:Chrome|CrMo|CriOS)\//u', $ua)
-                && !preg_match('/(?:Chrome|CrMo|CriOS)\/([0-9]{1,2}\.[0-9]\.[0-9]{3,4}\.[0-9]+)/u', $ua)
+                && !preg_match('/(?:Chrome|CrMo|CriOS)\/([0-9]{1,3}\.[0-9]\.(0\.0|[0-9]{3,4}\.[0-9]+))/u', $ua)
             ) {
                 $this->data->features[] = 'wrongVersion';
                 $this->data->camouflage = true;
@@ -155,7 +155,7 @@ trait Camouflage
                 $this->data->browser->name = 'UC Browser';
                 $this->data->browser->version = new Version([ 'value' => $match[1], 'details' => 2 ]);
                 $this->data->browser->type = Constants\BrowserType::BROWSER;
-                unset($this->data->browser->channel);
+                $this->data->browser->channel = null;
             }
         }
 

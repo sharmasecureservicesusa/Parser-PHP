@@ -41,14 +41,41 @@ trait Corrections
             $this->hideFamilyIfEqualToBrowser();
         }
 
+        if (isset($this->data->browser->name) && isset($this->data->os->name) && isset($this->data->os->version)) {
+            $this->hideOsVersionIfFixed();
+        }
+
         return $this;
     }
 
 
+    private function hideOsVersionIfFixed()
+    {
+        if ($this->data->os->name == 'OS X') {
+            $name = $this->data->browser->name;
+
+            if (isset($this->data->browser->family)) {
+                $name = $this->data->browser->family->name;
+            }
+
+            if ($name == 'Chrome' && $this->data->os->version->value == "10.15.7") {
+                $this->data->os->version = null;
+            }
+
+            if ($name == 'Safari' && $this->data->os->version->value == "10.15.7") {
+                $this->data->os->version = null;
+            }
+
+            if ($name == 'Firefox' && $this->data->os->version->value == "10.15") {
+                $this->data->os->version = null;
+            }
+        }
+    }
+
     private function hideFamilyIfEqualToBrowser()
     {
         if ($this->data->browser->name == $this->data->browser->family->name) {
-            unset($this->data->browser->family);
+            $this->data->browser->family = null;
         }
     }
 
@@ -72,8 +99,8 @@ trait Corrections
     {
         if ($this->data->browser->name == 'Chrome') {
             if ($this->data->browser->isUsing('Electron') || $this->data->browser->isUsing('Qt')) {
-                unset($this->data->browser->name);
-                unset($this->data->browser->version);
+                $this->data->browser->name = null;
+                $this->data->browser->version = null;
             }
         }
     }
@@ -116,7 +143,7 @@ trait Corrections
 
     private function hideBrowserOnDeviceTypeGaming()
     {
-        if (isset($this->data->device->model) && $this->data->device->model == 'Playstation 2' && $this->data->browser->name == 'Internet Explorer') {
+        if (isset($this->data->device->model) && $this->data->device->model == 'PlayStation 2' && $this->data->browser->name == 'Internet Explorer') {
             $this->data->browser->reset();
         }
     }
@@ -126,8 +153,8 @@ trait Corrections
         switch ($this->data->browser->name) {
             case 'Firefox':
                 if (!$this->data->isOs('Firefox OS')) {
-                    unset($this->data->browser->name);
-                    unset($this->data->browser->version);
+                    $this->data->browser->name = null;
+                    $this->data->browser->version = null;
                 }
                 break;
 
@@ -139,8 +166,8 @@ trait Corrections
                 }
 
                 if (!$valid) {
-                    unset($this->data->browser->name);
-                    unset($this->data->browser->version);
+                    $this->data->browser->name = null;
+                    $this->data->browser->version = null;
                 }
 
                 break;
@@ -157,8 +184,8 @@ trait Corrections
                 }
 
                 if (!$valid) {
-                    unset($this->data->browser->name);
-                    unset($this->data->browser->version);
+                    $this->data->browser->name = null;
+                    $this->data->browser->version = null;
                 }
 
                 break;
